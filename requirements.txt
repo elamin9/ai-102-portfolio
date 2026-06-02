@@ -1,0 +1,15 @@
+# Core auth + config
+azure-identity>=1.17.0
+python-dotenv>=1.0.0
+
+# Microsoft Foundry — Models (generative AI)
+azure-ai-projects>=1.0.0b5
+azure-ai-inference>=1.0.0b5
+openai>=1.30.0
+
+# Foundry Tools — added as we hit each lab
+# azure-ai-vision-imageanalysis>=1.0.0       # Week 2 — Azure Vision
+# azure-ai-textanalytics>=5.3.0              # Week 3 — Azure Language
+# azure-cognitiveservices-speech>=1.40.0     # Week 3 — Azure Speech
+# azure-ai-translation-text>=1.0.0           # Week 4 — Azure Translator
+# azure-ai-documentintelligence>=1.0.0       # Week 4 — Document Intelligence
