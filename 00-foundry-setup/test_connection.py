@@ -34,28 +34,28 @@ def require_env(name: str) -> str:
 
 def main() -> None:
     endpoint = require_env("AZURE_AI_FOUNDRY_ENDPOINT")
-    key = require_env("AZURE_AI_FOUNDRY_KEY")
     deployment = require_env("AZURE_OPENAI_DEPLOYMENT_NAME")
     print("[OK] Loaded env vars")
 
     try:
         from azure.ai.inference import ChatCompletionsClient
         from azure.ai.inference.models import SystemMessage, UserMessage
-        from azure.core.credentials import AzureKeyCredential
+        from azure.identity import DefaultAzureCredential
     except ImportError as e:
         fail(
             f"Missing SDK: {e}. Run: pip install -r {REPO_ROOT / 'requirements.txt'}"
         )
 
     client = ChatCompletionsClient(
-        endpoint=f"{endpoint.rstrip('/')}/openai/deployments/{deployment}",
-        credential=AzureKeyCredential(key),
-        api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-08-01-preview"),
+        endpoint=f"{endpoint.rstrip('/')}/models",
+        credential=DefaultAzureCredential(),
+        credential_scopes=["https://cognitiveservices.azure.com/.default"],
     )
     print(f"[OK] Connected to Foundry endpoint: {endpoint}")
 
     try:
         response = client.complete(
+            model=deployment,
             messages=[
                 SystemMessage(content="Reply with exactly: Hello — connection verified."),
                 UserMessage(content="ping"),
